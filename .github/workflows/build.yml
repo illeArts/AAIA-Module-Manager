@@ -20,11 +20,13 @@ jobs:
           path: aaia-module-manager
 
       # Checkout aaia-sdk at ./aaia-sdk (sibling — matches local ProjectReference ../../../aaia-sdk/)
-      # aaia-sdk is public, so do not pass GH_PAT here. An expired/invalid GH_PAT causes "Bad credentials".
+      # aaia-sdk is public. Force unauthenticated checkout so stale/invalid GH_PAT or GITHUB_TOKEN cannot break it.
       - uses: actions/checkout@v5
         with:
           repository: illeArts/aaia-sdk
           path: aaia-sdk
+          token: ''
+          persist-credentials: false
 
       - name: Integrity Guard (module-manager)
         run: python  aaia-module-manager/scripts/check_integrity.py aaia-module-manager/src/
