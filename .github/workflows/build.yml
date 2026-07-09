@@ -20,13 +20,10 @@ jobs:
           path: aaia-module-manager
 
       # Checkout aaia-sdk at ./aaia-sdk (sibling — matches local ProjectReference ../../../aaia-sdk/)
-      # aaia-sdk is public. Force unauthenticated checkout so stale/invalid GH_PAT or GITHUB_TOKEN cannot break it.
-      - uses: actions/checkout@v5
-        with:
-          repository: illeArts/aaia-sdk
-          path: aaia-sdk
-          token: ''
-          persist-credentials: false
+      # Use plain public git clone instead of actions/checkout to avoid stale/invalid token handling.
+      - name: Checkout aaia-sdk
+        shell: pwsh
+        run: git clone --depth 1 https://github.com/illeArts/aaia-sdk.git aaia-sdk
 
       - name: Integrity Guard (module-manager)
         run: python  aaia-module-manager/scripts/check_integrity.py aaia-module-manager/src/
