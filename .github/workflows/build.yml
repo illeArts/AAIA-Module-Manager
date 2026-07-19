@@ -20,12 +20,10 @@ jobs:
           path: aaia-module-manager
 
       # Checkout aaia-sdk at ./aaia-sdk (sibling — matches local ProjectReference ../../../aaia-sdk/)
-      # Requires secret GH_PAT with repo read access to illeArts/aaia-sdk
-      - uses: actions/checkout@v5
-        with:
-          repository: illeArts/aaia-sdk
-          path: aaia-sdk
-          token: ${{ secrets.GH_PAT }}
+      # Use plain public git clone instead of actions/checkout to avoid stale/invalid token handling.
+      - name: Checkout aaia-sdk
+        shell: pwsh
+        run: git clone --depth 1 https://github.com/illeArts/aaia-sdk.git aaia-sdk
 
       - name: Integrity Guard (module-manager)
         run: python  aaia-module-manager/scripts/check_integrity.py aaia-module-manager/src/
